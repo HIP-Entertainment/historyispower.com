@@ -96,11 +96,50 @@
         </article>
 
         <!-- SECOND GAME: when it has a name, put it in the <h3> and a one-line pitch in the <p> -->
-        <article class="card next panel">
-          <span class="tag">In development</span>
-          <h3>Something new is in the works</h3>
-          <p>Our next game is being built right now. Join the Discord to hear about it first.</p>
+        <!-- Halcyon Command compact teaser (scoped .hcc styles). Source: Halcyon Command compact slot -->
+        <style>
+        .hcc-wrap{container-type:inline-size;container-name:hcc;display:block;width:100%}
+        .hcc,.hcc *{box-sizing:border-box;min-width:0}
+        .hcc{--t:#43e6d3;--a:#ffd23f;--r:#ff4d5e;position:relative;overflow:hidden;height:100%;min-height:250px;padding:24px 26px;border-radius:24px;color:#dff6f4;font:15px/1.45 Inter,system-ui,sans-serif;
+        background:radial-gradient(80% 90% at 100% 100%,rgba(67,230,211,.22),transparent 60%),linear-gradient(160deg,#0a1f38,#050d1a 75%);
+        border:2px solid rgba(67,230,211,.6);box-shadow:0 8px 0 #02070e,0 0 36px rgba(67,230,211,.22)}
+        .hcc::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(67,230,211,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(67,230,211,.05) 1px,transparent 1px) 0 0/28px 28px}
+        .hcc-txt{position:relative;z-index:2;max-width:56%}
+        .hcc-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:#fff;border:2px solid #0a1f38;color:#0a1f38;font:700 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.14em;box-shadow:0 0 0 2px var(--a)}
+        .hcc-badge i{width:8px;height:8px;border-radius:50%;background:#e9a800;animation:hcc-p 1.6s ease-in-out infinite}
+        @keyframes hcc-p{50%{opacity:.3}}
+        .hcc h3{margin:14px 0 4px;font:700 clamp(28px,8.5cqw,40px)/.95 Rajdhani,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(67,230,211,.5)}
+        .hcc-tag{margin:0 0 8px;font:600 14px/1.2 Rajdhani,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--t)}
+        .hcc p.hcc-d{margin:0 0 14px;color:#c4dde0;font-size:14px}
+        .hcc-btn{display:inline-block;padding:7px 16px;border-radius:12px;background:linear-gradient(180deg,#5ff0de,#2fc7b6);color:#03121a;font:700 14px/1.2 Rajdhani,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:default;box-shadow:0 0 16px rgba(67,230,211,.4)}
+        .hcc-shots{position:absolute;z-index:1;right:-30px;top:0;bottom:0;width:52%;pointer-events:none}
+        .hcc-shots img{position:absolute;display:block;height:auto;border-radius:12px;border:1.5px solid rgba(67,230,211,.55);box-shadow:0 10px 24px rgba(0,0,0,.6);background:#02070e}
+        .hcc-m{width:270px;right:0;top:22px;transform:rotate(3deg)}
+        .hcc-a{width:170px;right:60px;bottom:-34px;transform:rotate(-4deg);z-index:2}
+        .hcc-r{width:150px;right:-6px;bottom:-18px;transform:rotate(5deg);z-index:3;border-color:rgba(255,77,94,.7)!important}
+        @container hcc (max-width:430px){
+         .hcc{padding:22px 20px 0}.hcc-txt{max-width:none}
+         .hcc-shots{position:relative;right:auto;width:auto;height:190px;margin:18px -20px 0}
+         .hcc-m{width:78%;left:6%;right:auto;top:0}.hcc-a{width:46%;left:2%;right:auto;bottom:-30px}.hcc-r{width:40%;right:2%;bottom:-20px}
+        }
+        @media (prefers-reduced-motion:reduce){.hcc-badge i{animation:none}}
+        </style>
+        <div class="hcc-wrap">
+        <article class="hcc" aria-labelledby="hcc-title">
+          <div class="hcc-txt">
+            <span class="hcc-badge"><i></i>IN DEVELOPMENT</span>
+            <h3 id="hcc-title">Halcyon Command</h3>
+            <p class="hcc-tag">Defend the sky. Keep the peace.</p>
+            <p class="hcc-d">A night-shift radar game: track every contact, hail the unknown, scramble only when you must.</p>
+            <span class="hcc-btn" role="note">Wishlist soon</span>
+          </div>
+          <div class="hcc-shots" aria-hidden="true">
+            <img class="hcc-m" src="images/halcyon-compact-m.webp" width="480" height="960" loading="lazy" alt="">
+            <img class="hcc-a" src="images/halcyon-compact-a.webp" width="480" height="960" loading="lazy" alt="">
+            <img class="hcc-r" src="images/halcyon-compact-r.webp" width="480" height="960" loading="lazy" alt="">
+          </div>
         </article>
+        </div>
 
         <!-- NEXT GAMES: copy a card above and put it before this one; the grid makes room -->
         <article class="card more panel">
