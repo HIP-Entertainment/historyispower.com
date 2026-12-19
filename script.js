@@ -5,6 +5,9 @@
 //                   Empty key = picking that mailbox opens the visitor's email app addressed to it instead.
 //   cfBeaconToken : token from Cloudflare > Analytics & Logs > Web Analytics.
 //                   Empty = no analytics are loaded.
+//   kitFormAction : the email signup form's address from Kit (kit.com). In Kit, open the form, choose
+//                   Publish > HTML and copy the address in action="...", such as
+//                   https://app.kit.com/forms/1234567/subscriptions. Empty = the signup form stays hidden.
 // Keys and token are public by design (they are visible in the page source).
 // ---------------------------------------------------------------------------
 const SITE = {
@@ -15,6 +18,7 @@ const SITE = {
   },
   defaultMailbox: 'feedback',
   cfBeaconToken: '',
+  kitFormAction: '',
   contactEmail: 'contact@historyispower.com',
 };
 
@@ -147,4 +151,21 @@ if (form) {
       button.disabled = false;
     }
   });
+}
+
+// Email signup: a plain form that posts straight to Kit, so it also works without JavaScript once shown.
+// It is shown only when SITE.kitFormAction is set. In Kit, set the form to redirect after signing up to
+// https://historyispower.com/?signup=thanks#signup and this page shows the thank-you line below.
+const signup = document.getElementById('signup');
+const signupForm = document.getElementById('signup-form');
+
+if (signup && signupForm && /^https:\/\/[a-z0-9.-]*(kit|convertkit)\.com\//.test(SITE.kitFormAction)) {
+  signupForm.action = SITE.kitFormAction;
+  signup.hidden = false;
+  if (new URLSearchParams(location.search).get('signup') === 'thanks') {
+    const status = signupForm.querySelector('.form-status');
+    status.className = 'form-status is-ok';
+    status.textContent = 'Almost there. Check your inbox and tap the link to confirm.';
+    signup.scrollIntoView();
+  }
 }
