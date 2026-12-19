@@ -325,4 +325,5 @@ footer { background: var(--foot-bg); color: #c9d0ea; font-size: 14px; padding: 3
 /* ---------- press kit (press/index.html) ---------- */
 .press-shots { grid-template-columns: repeat(4, 1fr); margin: .8rem 0 0; }
 .press-shots a { display: block; }
+.legal h2 .tag { vertical-align: middle; margin-left: 8px; font-size: 11px; }
 @media (max-width: 860px) { .press-shots { grid-template-columns: repeat(2, 1fr); } }
