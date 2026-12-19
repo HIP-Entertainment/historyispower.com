@@ -170,6 +170,24 @@
         <!-- DISCORD: same invite as BUG_REPORT.discordUrl in the game's game.js -->
         <a class="btn sun" href="https://discord.gg/aH7xmwZUJ" target="_blank" rel="noopener">Join the Discord</a>
       </div>
+
+      <!-- EMAIL SIGNUP: sends to the mailing list on Kit (kit.com). It stays hidden until SITE.kitFormAction
+           in script.js holds the form's address from Kit, so the page never shows a form that goes nowhere. -->
+      <div class="signup panel" id="signup" hidden>
+        <div class="signup-text">
+          <h2>Get new games first</h2>
+          <p>One short email a month: new builds, playtest invites and launch dates for Trillionaire Tycoon, After Hours and whatever's next. No spam.</p>
+        </div>
+        <form class="signup-form" id="signup-form" method="post" action="">
+          <div class="field">
+            <label for="su-email">Your email</label>
+            <input id="su-email" name="email_address" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required>
+          </div>
+          <button class="btn go" type="submit">Count me in</button>
+          <p class="fine">Unsubscribe any time with one click. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -250,6 +268,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
