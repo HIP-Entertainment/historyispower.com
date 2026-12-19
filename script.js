@@ -18,7 +18,7 @@ const SITE = {
   },
   defaultMailbox: 'feedback',
   cfBeaconToken: '',
-  kitFormAction: '',
+  kitFormAction: 'https://app.kit.com/forms/10358240/subscriptions',
   contactEmail: 'contact@historyispower.com',
 };
 
