@@ -169,3 +169,47 @@ if (signup && signupForm && /^https:\/\/[a-z0-9.-]*(kit|convertkit)\.com\//.test
     signup.scrollIntoView();
   }
 }
+
+// Release celebration: one burst of confetti per visit. Mouse: on hover. Touch screens: on tap.
+const releaseBurst = document.querySelector('.release-burst');
+if (releaseBurst) {
+  let confettiPlayed = false;
+  const playConfetti = () => {
+    if (confettiPlayed) return;
+    confettiPlayed = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'confetti';
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    const box = releaseBurst.getBoundingClientRect();
+    const x0 = box.left + box.width / 2;
+    const y0 = box.top + box.height / 2;
+    const colours = ['#ffd23f', '#4cc26a', '#ff6b57', '#5a8dff', '#ffffff', '#ff9ad5'];
+    const bits = Array.from({ length: 90 }, () => {
+      const a = Math.random() * Math.PI * 2;
+      const v = 4 + Math.random() * 7;
+      return { x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: 5 + Math.random() * 6,
+               r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: colours[Math.floor(Math.random() * colours.length)] };
+    });
+    const started = performance.now();
+    const frame = (now) => {
+      const t = now - started;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      bits.forEach((b) => {
+        b.vy += 0.22; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - t / 2400);
+        ctx.translate(b.x, b.y); ctx.rotate(b.r);
+        ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+        ctx.restore();
+      });
+      if (t < 2400) requestAnimationFrame(frame); else canvas.remove();
+    };
+    requestAnimationFrame(frame);
+  };
+  releaseBurst.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') playConfetti(); });
+  releaseBurst.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') playConfetti(); });
+}
