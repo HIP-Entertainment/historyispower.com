@@ -15,6 +15,7 @@ const SITE = {
     support:  { email: 'support@historyispower.com',  label: 'Help and bugs',      key: 'a1323302-212a-4812-b6f6-24c5e574e9e8' },
     feedback: { email: 'feedback@historyispower.com', label: 'Game feedback',      key: '76f0e748-5b05-41fc-a46d-fee007cd22d0' },
     contact:  { email: 'contact@historyispower.com',  label: 'Business inquiries', key: '' }, // no key yet (free plan: 3 recipients): opens the visitor's email app
+    press:    { email: 'studio@historyispower.com',   label: 'Press',              key: '' }, // no key yet: opens the visitor's email app
   },
   defaultMailbox: 'feedback',
   cfBeaconToken: '',
@@ -104,6 +105,14 @@ if (form) {
     show('', '');
   };
   boxButtons.forEach((b) => b.addEventListener('click', () => pickBox(b.dataset.box)));
+
+  // The "Write here" links on the Talk to us cards pick that mailbox and go to the form
+  document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    pickBox(a.dataset.pick);
+    document.getElementById('contact').scrollIntoView();
+    document.getElementById('cf-name').focus({ preventScroll: true });
+  }));
 
   // Links can preselect a mailbox: index.html?to=support#contact or index.html#contact-support
   const fromHash = (location.hash.match(/^#contact-(\w+)$/) || [])[1];

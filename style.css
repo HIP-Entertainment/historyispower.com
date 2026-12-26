@@ -136,31 +136,24 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw
 .card p { margin: 0; font-size: 16px; }
 .card .tag { align-self: flex-start; }
 
-/* the yellow Trillionaire Tycoon card stays bright in both themes */
-.card.tt { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: var(--sun); color: var(--ink); }
-.card.tt .tag { background: #fff; }
-.card.tt h3 { font-size: clamp(36px, 5vw, 54px); }
+/* one bar per game, all the same size: text left, three phone shots right. The colours stay the same in both themes */
+.card.bar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 372px; }
+.card.bar h3 { font-size: clamp(36px, 5vw, 54px); }
+.bar.tt { background: var(--sun); color: var(--ink); }
+.bar.tt .tag { background: #fff; }
+.bar.star { background: #0b0b0d; color: #fff; border-color: #fff; box-shadow: 0 0 0 3px #000, 0 9px 0 #000; }
+.bar.star .tag, .bar.star .store { background: #fff; color: #000; }
+.bar.star .shots img { border-color: #fff; box-shadow: none; background: #000; }
+.bar.liar { background: #fbf5e6; color: #16140f; border-color: #16140f; box-shadow: 0 6px 0 #16140f; }
+.bar.liar .tag { background: #f2a33a; border-color: #16140f; }
+.bar.liar .shots img { border-color: #16140f; box-shadow: 0 4px 0 #16140f; background: #f5f1ea; }
+.bar.liar .store { background: #b8620b; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .shots img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); background: #fff; }
 .stores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .store { display: inline-flex; flex-direction: column; line-height: 1.15; background: var(--ink); color: #fff; border-radius: 14px; padding: 9px 18px; text-decoration: none; }
 .store small { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
 .store b { font-size: 16px; font-weight: 800; }
-
-/* Buried Star (promo for entropy4777's game): full-width black and white card under Trillionaire Tycoon */
-.card.bs { grid-column: 1 / -1; align-items: center; text-align: center; background: #fff; color: #000; border-color: #000; box-shadow: 0 6px 0 #000; }
-.card.bs .tag { align-self: center; background: #000; color: #fff; border-color: #000; }
-.card.bs h3 { color: #000; margin-top: 16px; }
-.card.bs p { color: #000; max-width: 720px; }
-.card.bs .stores { justify-content: center; margin-top: 22px; }
-.card.bs .store { background: #000; color: #fff; }
-.card.bs .bs-shots { display: block; width: 100%; max-width: 516px; height: auto; margin: 26px auto 0; }
-
-.card.next { background: var(--blue); color: #fff; position: relative; overflow: hidden; min-height: 210px; }
-.card.next::after { content: "?"; position: absolute; right: 18px; bottom: -30px; font-family: var(--display); font-size: 170px; line-height: 1; color: rgba(255,255,255,.22); }
-.card.next .tag { background: #fff; color: var(--ink); }
-.card.next h3 small { display: block; font-family: var(--body); font-size: 14px; font-weight: 800; opacity: .85; margin-top: 4px; letter-spacing: 0; }
-.card.next p { max-width: 80%; }
 
 .card.more { background: var(--more-bg); border-style: dashed; box-shadow: none; align-items: center; justify-content: center; text-align: center; min-height: 210px; color: var(--muted); }
 .card.more h3 { color: var(--text); margin-top: 0; }
@@ -311,7 +304,7 @@ footer { background: var(--foot-bg); color: #c9d0ea; font-size: 14px; padding: 3
   .games, .news, .platforms { grid-template-columns: 1fr; }
   .game-head { padding: 18px; gap: 16px; }
   .game-head img { width: 58px; }
-  .card.tt { grid-template-columns: 1fr; }
+  .card.bar { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .about { grid-template-columns: 1fr; padding: 24px; gap: 22px; }
   .band { padding: 28px 22px; }
   .fan .burst { right: 0; font-size: 16px; padding: 8px 14px; }
@@ -351,3 +344,61 @@ footer { background: var(--foot-bg); color: #c9d0ea; font-size: 14px; padding: 3
 .signup-form { display: grid; gap: 12px; }
 .signup-form button { cursor: pointer; justify-self: start; font-family: var(--display); }
 @media (max-width: 760px) { .signup { grid-template-columns: 1fr; } }
+
+/* ---------- home page (body.home): Game worlds background, hero, inboxes ---------- */
+/* worlds.js fills #worlds with one drawn scene per section and fades between them while scrolling.
+   Without JavaScript the page keeps the plain sky background from body. */
+#worlds { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#worlds svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#worlds .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+#worlds .scene:first-child { opacity: 1; visibility: visible; }
+/* dark mode: the same scenes at night */
+#worlds::after { content: ""; position: absolute; inset: 0; background: #0b0d26; opacity: 0; }
+:root[data-theme="dark"] #worlds::after { opacity: .68; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #worlds::after { opacity: .68; } }
+body.home.has-worlds { background: none; position: relative; }
+
+.home .wrap { max-width: 1160px; }
+.home .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; text-align: left; padding: 40px 0 26px; }
+.home .hero h1 { font-size: clamp(42px, 5.6vw, 72px); margin: 16px 0; }
+.home .hero .lede { margin: 0 0 22px; font-size: 18px; }
+.home .hero .btns { justify-content: flex-start; }
+.home .fan { margin: 26px auto 10px; width: 100%; max-width: 400px; }
+.home .fan .burst { font-size: 17px; }
+
+.talk { padding: 20px 22px 22px; margin-bottom: 26px; scroll-margin-top: 16px; }
+.talk h2 { font-size: 28px; margin: 0; }
+.talk > p { margin: 2px 0 14px; color: var(--muted); }
+.mails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mail { border: 3px solid var(--edge); border-radius: 18px; padding: 14px; color: var(--ink); box-shadow: 0 4px 0 var(--edge); display: flex; flex-direction: column; gap: 2px; }
+.mail:nth-child(1) { background: #8fe0a5; }
+.mail:nth-child(2) { background: #ffd23f; }
+.mail:nth-child(3) { background: #a9c4ff; }
+.mail:nth-child(4) { background: #ffab9e; }
+.mail b { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.mail span { font-size: 14px; line-height: 1.35; }
+.mail .addr { font-size: 14px; font-weight: 800; margin-top: auto; padding-top: 10px; overflow-wrap: anywhere; }
+.mail .here { font-size: 14px; font-weight: 800; text-decoration: none; background: #fff; border: 2px solid var(--edge); border-radius: 999px; padding: 6px 14px; margin-top: 8px; align-self: flex-start; }
+.mail .here:hover { background: var(--ink); color: #fff; }
+
+/* headings sit straight on the scenes, so they are outlined to read on any of them */
+.home .sec-head { display: flex; flex-direction: column; align-items: center; }
+.home .sec-head h2 { color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); }
+.home .sec-head p { background: var(--paper); color: var(--text); border: 2px solid var(--edge); border-radius: 999px; padding: 4px 16px; margin-top: 10px; }
+.home .games { gap: 56px; grid-auto-rows: 1fr; }
+.home #about { padding-top: 0; }
+.home #community { padding-top: 64px; }
+.home .contact-wrap { max-width: none; grid-template-columns: 310px minmax(0, 1fr); }
+.home .fine.direct { background: var(--paper); border-radius: 12px; padding: 8px 12px; }
+.home footer { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .home .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+  .home .fan { max-width: 300px; }
+  .mails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .contact-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .mails { grid-template-columns: minmax(0, 1fr); }
+  .home .sec-head p { border-radius: 14px; text-align: center; }
+}

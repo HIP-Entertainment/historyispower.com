@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HistoryIsPower Games | Independent game studio</title>
-<meta name="description" content="HistoryIsPower Games makes strategy and tycoon games about building something big from almost nothing. Our first game, Trillionaire Tycoon, is released (on Apple App Store).">
+<meta name="description" content="HistoryIsPower Games is an independent studio making strategy, tycoon and puzzle games: Trillionaire Tycoon, Buried Star and Liars Grid.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HistoryIsPower Games">
-<meta property="og:description" content="Independent game studio. Our first game, Trillionaire Tycoon, is released (on Apple App Store).">
+<meta property="og:description" content="Strategy, tycoon and puzzle games from a small independent studio. Play one now, or write to us.">
 <!-- SITE ADDRESS: https://historyispower.com/ here, in sitemap.xml, robots.txt and .htaccess -->
 <meta property="og:url" content="https://historyispower.com/">
 <meta property="og:image" content="https://historyispower.com/images/01-tap-to-a-trillion.png">
@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
+<!-- BACKGROUND: worlds.js draws one scene per data-world block and fades between them while scrolling -->
+<div id="worlds" aria-hidden="true"></div>
 <a class="skip" href="#games">Skip to games</a>
 
 <header class="wrap">
@@ -33,11 +35,11 @@
     </a>
     <nav class="links" id="links" aria-label="Main">
       <a href="#games">Games</a>
-      <a href="#about">About</a>
       <a href="#news">News</a>
-      <a href="#contact">Contact</a>
-      <a class="pill test" href="tests/">Beta tests</a>
-      <a class="pill" href="#community">Community</a>
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
+      <a class="pill" href="tests/">Beta tests</a>
+      <a class="pill test" href="#talk">Contact us</a>
     </nav>
     <div class="nav-tools">
       <button class="theme-btn" type="button" aria-label="Switch to dark mode" title="Light / dark mode">
@@ -50,21 +52,55 @@
 </header>
 
 <main>
-  <div class="wrap">
-    <div class="hero" id="top">
-      <span class="tag eyebrow">Independent game studio</span>
-      <h1>Every empire starts with <em>one move.</em></h1>
-      <p class="lede">HistoryIsPower Games makes strategy and tycoon games about building something big from almost nothing. Our first game, Trillionaire Tycoon, is released (on Apple App Store).</p>
-      <div class="btns">
-        <a class="btn go" href="tests/">Join the beta</a>
-        <a class="btn sun" href="#games">See our games</a>
-        <a class="btn white" href="#community">Join the community</a>
+  <div class="wrap" id="top" data-world="sky">
+    <div class="hero">
+      <div>
+        <span class="tag eyebrow">Independent game studio</span>
+        <h1>Every empire starts with <em>one move.</em></h1>
+        <p class="lede">Strategy, tycoon and puzzle games from a small independent studio. Play one now, or write to us.</p>
+        <div class="btns">
+          <a class="btn sun" href="#games">See our games</a>
+          <a class="btn go" href="#talk">Contact us</a>
+        </div>
       </div>
       <div class="fan">
-        <img src="images/03-trade-stocks.png" width="1080" height="1920" alt="Trading stocks in Trillionaire Tycoon">
+        <img src="images/buried-star-2.png" width="160" height="277" alt="Buried Star gameplay">
         <img src="images/01-tap-to-a-trillion.png" width="1080" height="1920" alt="Trillionaire Tycoon main screen">
-        <img src="images/04-cars-jets-yachts.png" width="1080" height="1920" alt="Cars, jets and yachts to collect">
-        <div class="burst release-burst">Trillionaire Tycoon<small>is released (on Apple App Store)</small></div>
+        <img src="images/liars-grid-1.webp" width="600" height="1067" alt="A Liar Doku puzzle in Liars Grid">
+        <div class="burst release-burst">Trillionaire Tycoon<small>is out on the App Store</small></div>
+      </div>
+    </div>
+
+    <!-- INBOXES: the same four as the form's picker at the bottom (#contact) and SITE.mailboxes in script.js.
+         "Write here" picks that inbox in the form. -->
+    <div class="talk panel" id="talk">
+      <h2>Talk to us</h2>
+      <p>Pick the right inbox and we'll reply by email.</p>
+      <div class="mails">
+        <div class="mail">
+            <b>Game feedback</b>
+            <span>Ideas, praise and complaints</span>
+            <a class="addr" href="mailto:feedback@historyispower.com">feedback@<wbr>historyispower.com</a>
+            <a class="here" href="index.html?to=feedback#contact" data-pick="feedback" aria-label="Write to game feedback with the form">Write here</a>
+          </div>
+        <div class="mail">
+            <b>Business</b>
+            <span>Partnerships and licensing</span>
+            <a class="addr" href="mailto:contact@historyispower.com">contact@<wbr>historyispower.com</a>
+            <a class="here" href="index.html?to=contact#contact" data-pick="contact" aria-label="Write to business with the form">Write here</a>
+          </div>
+        <div class="mail">
+            <b>Press</b>
+            <span>Interviews, review copies, <a href="press/">press kit</a></span>
+            <a class="addr" href="mailto:studio@historyispower.com">studio@<wbr>historyispower.com</a>
+            <a class="here" href="index.html?to=press#contact" data-pick="press" aria-label="Write to press with the form">Write here</a>
+          </div>
+        <div class="mail">
+            <b>Bug reports</b>
+            <span>Something broken? Tell us here</span>
+            <a class="addr" href="mailto:support@historyispower.com">support@<wbr>historyispower.com</a>
+            <a class="here" href="index.html?to=support#contact" data-pick="support" aria-label="Write to bug reports with the form">Write here</a>
+          </div>
       </div>
     </div>
   </div>
@@ -73,15 +109,17 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Our games</h2>
-        <p>One nearly ready, one in the works, and room for more.</p>
+        <p>Two to play today, one on the way.</p>
       </div>
+      <!-- GAMES: every game is one .bar of the same size: text left, three 9:16 phone shots right.
+           To add one: copy a bar, give it a colour class in style.css and a data-world scene in worlds.js. -->
       <div class="games">
-        <article class="card tt panel">
+        <!-- STORE LINKS: Google Play is still in beta (tests/index.html has its join link). App Store ID: 6834550172. -->
+        <article class="card bar tt panel" data-world="tycoon">
           <div>
             <span class="tag">Released on Apple App Store</span>
             <h3>Trillionaire Tycoon</h3>
             <p>Tap your way from pocket change to $1 trillion. Build 30+ businesses, trade stocks, take your company public and collect cars, jets, yachts and homes.</p>
-            <!-- STORE LINKS: Google Play is still in beta (tests/index.html has its join link). App Store ID: 6834550172. -->
             <div class="stores">
               <a class="store" href="tests/#trillionaire-tycoon"><small>Beta on</small><b>Google Play</b></a>
               <a class="store" href="https://apps.apple.com/app/trillionaire-tycoon/id6834550172"><small>Get it on</small><b>App Store</b></a>
@@ -94,53 +132,43 @@
           </div>
         </article>
 
-        <!-- BURIED STAR: made by entropy4777, promoted here. Play links to his GitHub Pages game, not hosted by us. -->
-        <article class="card bs panel">
-          <span class="tag">Free in your browser</span>
-          <h3>Buried Star</h3>
-          <p>Launch bouncing balls into a planet of ten million pixels. Unlock seven kinds of ball, find the buried relics and dig up the core. Then rebirth on a harder world.</p>
-          <div class="stores">
-            <a class="store" href="https://entropy4777.github.io/Buried-Star/games/" target="_blank" rel="noopener"><small>No download, no account</small><b>Play now</b></a>
+        <!-- BURIED STAR: made by entropy4777, promoted here. Play links to the GitHub Pages game, not hosted by us. -->
+        <article class="card bar star panel" data-world="star">
+          <div>
+            <span class="tag">Free in your browser</span>
+            <h3>Buried Star</h3>
+            <p>Launch bouncing balls into a planet of ten million pixels. Unlock seven kinds of ball, find the buried relics and dig up the core. Then rebirth on a harder world.</p>
+            <div class="stores">
+              <a class="store" href="https://entropy4777.github.io/Buried-Star/games/" target="_blank" rel="noopener"><small>No download, no account</small><b>Play now</b></a>
+            </div>
           </div>
-          <img class="bs-shots" src="images/buried-star-shots.png" width="516" height="292" loading="lazy" alt="Buried Star gameplay: three phone screens">
+          <div class="shots">
+            <img src="images/buried-star-1.png" width="159" height="277" loading="lazy" alt="Digging into the planet in Buried Star">
+            <img src="images/buried-star-2.png" width="160" height="277" loading="lazy" alt="A buried relic in Buried Star">
+            <img src="images/buried-star-3.png" width="159" height="277" loading="lazy" alt="The Buried Star upgrade tree">
+          </div>
         </article>
 
-        <!-- SECOND GAME: when it has a name, put it in the <h3> and a one-line pitch in the <p> -->
-        <article class="card next panel">
-          <span class="tag">In development</span>
-          <h3>Something new is in the works</h3>
-          <p>Our next game is being built right now. Join the Discord to hear about it first.</p>
-        </article>
-
-        <!-- NEXT GAMES: copy a card above and put it before this one; the grid makes room -->
-        <article class="card more panel">
-          <div class="plus" aria-hidden="true">+</div>
-          <h3>More to come</h3>
-          <p>New projects will appear here.</p>
+        <article class="card bar liar panel" data-world="grid">
+          <div>
+            <span class="tag">In development</span>
+            <h3>Liars Grid</h3>
+            <p>Sudoku, and sudoku that lies to you. In Liar Doku, one printed number is false: find it and fix it. Plus Classic, Kropki, Killer and Thermo, with a new daily puzzle.</p>
+            <div class="stores">
+              <a class="store" href="https://discord.gg/ZCKH9Gcrb" target="_blank" rel="noopener"><small>Hear about it first</small><b>Follow on Discord</b></a>
+            </div>
+          </div>
+          <div class="shots">
+            <img src="images/liars-grid-1.webp" width="600" height="1067" loading="lazy" alt="A Liar Doku puzzle in Liars Grid">
+            <img src="images/liars-grid-2.webp" width="600" height="1067" loading="lazy" alt="A Killer puzzle in Liars Grid">
+            <img src="images/liars-grid-3.webp" width="600" height="1067" loading="lazy" alt="A Thermo puzzle in Liars Grid">
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <div class="about panel">
-        <div>
-          <h2>About the studio</h2>
-          <p>HistoryIsPower Games is a small independent studio. We build games around a simple idea: the people who understand how power was won, kept and lost are the ones who shape what comes next.</p>
-          <p>Our games turn that into play. You start small, make smart moves and watch something of your own grow.</p>
-          <p>We build in the open with our players. Features in Trillionaire Tycoon such as daily rewards and renaming your company started as ideas from our community.</p>
-        </div>
-        <div class="facts">
-          <div class="fact"><b>1</b><span>game released (on Apple App Store)</span></div>
-          <div class="fact"><b>1</b><span>more in the works</span></div>
-          <div class="fact"><b>+</b><span>room for the next idea</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="news">
+  <section id="news" data-world="news">
     <div class="wrap">
       <div class="sec-head">
         <h2>Latest news</h2>
@@ -170,7 +198,25 @@
     </div>
   </section>
 
-  <section id="community">
+  <section id="about">
+    <div class="wrap">
+      <div class="about panel">
+        <div>
+          <h2>About the studio</h2>
+          <p>HistoryIsPower Games is a small independent studio. We build games around a simple idea: the people who understand how power was won, kept and lost are the ones who shape what comes next.</p>
+          <p>Our games turn that into play. You start small, make smart moves and watch something of your own grow.</p>
+          <p>We build in the open with our players. Features in Trillionaire Tycoon such as daily rewards and renaming your company started as ideas from our community.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>1</b><span>game on the App Store</span></div>
+          <div class="fact"><b>1</b><span>free in your browser</span></div>
+          <div class="fact"><b>1</b><span>in development</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" data-world="community">
     <div class="wrap">
       <div class="band panel">
         <div>
@@ -201,21 +247,17 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" data-world="contact">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Contact us</h2>
-        <p>Pick who to write to, and we'll reply by email.</p>
+        <h2>Send a message</h2>
+        <p>Pick an inbox, write here and we'll reply by email.</p>
       </div>
       <!-- CONTACT: the visitor picks a mailbox on the left, the form on the right sends to it through Web3Forms.
            Each mailbox has its own access key in script.js (SITE.mailboxes). A mailbox without a key opens the
            visitor's email app addressed to that mailbox instead. To add a mailbox: add a button here and an entry there. -->
       <div class="contact-wrap">
         <div class="mailboxes" role="group" aria-label="Choose who to write to">
-          <button class="mailbox" type="button" data-box="support" aria-pressed="false">
-            <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></span>
-            <span><b>Help and bugs</b><small>support@historyispower.com</small></span>
-          </button>
           <button class="mailbox" type="button" data-box="feedback" aria-pressed="true">
             <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 13.2l-2.4-2.3a1.5 1.5 0 1 1 2.4-1.8 1.5 1.5 0 1 1 2.4 1.8z"/></svg></span>
             <span><b>Game feedback</b><small>feedback@historyispower.com</small></span>
@@ -224,10 +266,19 @@
             <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
             <span><b>Business inquiries</b><small>contact@historyispower.com</small></span>
           </button>
+          <button class="mailbox" type="button" data-box="press" aria-pressed="false">
+            <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l9 4V6l-9 4z"/><path d="M8 14.5l1.5 5M19 9.5a4 4 0 0 1 0 5"/></svg></span>
+            <span><b>Press</b><small>studio@historyispower.com</small></span>
+          </button>
+          <button class="mailbox" type="button" data-box="support" aria-pressed="false">
+            <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></span>
+            <span><b>Bugs and help</b><small>support@historyispower.com</small></span>
+          </button>
           <p class="fine direct">Prefer your own email app? Write to
             <a href="mailto:support@historyispower.com">support@</a>,
-            <a href="mailto:feedback@historyispower.com">feedback@</a> or
-            <a href="mailto:contact@historyispower.com">contact@</a> followed by historyispower.com.</p>
+            <a href="mailto:feedback@historyispower.com">feedback@</a>,
+            <a href="mailto:contact@historyispower.com">contact@</a> or
+            <a href="mailto:studio@historyispower.com">studio@</a> followed by historyispower.com.</p>
           <p class="fine direct">Studio and business relations by phone: <a href="tel:+19458990846">(945) 899-0846</a> (US).</p>
         </div>
 
@@ -282,6 +333,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script src="worlds.js?v=1"></script>
 </body>
 </html>
