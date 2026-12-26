@@ -137,8 +137,6 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw
 .card .tag { align-self: flex-start; }
 
 /* the yellow Trillionaire Tycoon card stays bright in both themes */
-.card.promo-card { grid-column: 1 / -1; padding: 0; display: block; overflow: hidden; }
-.card.promo-card img { display: block; width: 100%; height: auto; }
 .card.tt { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: var(--sun); color: var(--ink); }
 .card.tt .tag { background: #fff; }
 .card.tt h3 { font-size: clamp(36px, 5vw, 54px); }
@@ -148,6 +146,15 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw
 .store { display: inline-flex; flex-direction: column; line-height: 1.15; background: var(--ink); color: #fff; border-radius: 14px; padding: 9px 18px; text-decoration: none; }
 .store small { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
 .store b { font-size: 16px; font-weight: 800; }
+
+/* Buried Star (promo for entropy4777's game): full-width black and white card under Trillionaire Tycoon */
+.card.bs { grid-column: 1 / -1; align-items: center; text-align: center; background: #fff; color: #000; border-color: #000; box-shadow: 0 6px 0 #000; }
+.card.bs .tag { align-self: center; background: #000; color: #fff; border-color: #000; }
+.card.bs h3 { color: #000; margin-top: 16px; }
+.card.bs p { color: #000; max-width: 720px; }
+.card.bs .stores { justify-content: center; margin-top: 22px; }
+.card.bs .store { background: #000; color: #fff; }
+.card.bs .bs-shots { display: block; width: 100%; max-width: 516px; height: auto; margin: 26px auto 0; }
 
 .card.next { background: var(--blue); color: #fff; position: relative; overflow: hidden; min-height: 210px; }
 .card.next::after { content: "?"; position: absolute; right: 18px; bottom: -30px; font-family: var(--display); font-size: 170px; line-height: 1; color: rgba(255,255,255,.22); }
