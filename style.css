@@ -137,6 +137,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw
 .card .tag { align-self: flex-start; }
 
 /* the yellow Trillionaire Tycoon card stays bright in both themes */
+.card.promo-card { grid-column: 1 / -1; padding: 0; display: block; overflow: hidden; }
+.card.promo-card img { display: block; width: 100%; height: auto; }
 .card.tt { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: var(--sun); color: var(--ink); }
 .card.tt .tag { background: #fff; }
 .card.tt h3 { font-size: clamp(36px, 5vw, 54px); }
